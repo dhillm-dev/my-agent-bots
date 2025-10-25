@@ -1,0 +1,11 @@
+risk: { per_trade_pct: 0.5, daily_loss_pct: 3, max_positions: 5 }
+universe:
+  top_n: 8
+  crypto: ["BTC/USDT", "ETH/USDT", "SOL/USDT", "XRP/USDT"]
+  stocks: ["AAPL", "MSFT", "NVDA", "TSLA", "LHA.DE"]
+weights: { liquidity: 0.24, volatility: 0.18, trend: 0.22, adx: 0.18, sentiment: 0.10, flows: 0.08 }
+providers:
+  pplx_finance:
+    enabled: true
+    weight_universe: 0.15
+    weight_swarm: 1

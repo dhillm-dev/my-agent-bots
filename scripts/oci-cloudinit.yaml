@@ -1,0 +1,12 @@
+#cloud-config
+package_update: true
+packages:
+  - docker.io
+  - docker-compose
+runcmd:
+  - [ bash, -lc, "systemctl enable --now docker" ]
+  - [ bash, -lc, "mkdir -p /opt/agent-hub && cd /opt && git clone https://github.com/your-org/agent-hub.git || true" ]
+  - [ bash, -lc, "cd /opt/agent-hub && echo \"$ENV_FILE\" > .env" ]
+  - [ bash, -lc, "cd /opt/agent-hub && docker compose up -d --build" ]
+  - [ bash, -lc, "ufw allow 80/tcp || true" ]
+  - [ bash, -lc, "ufw allow 8000/tcp || true" ]

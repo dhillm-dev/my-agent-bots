@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic-settings
+structlog
+python-dotenv
+aiohttp
+redis
+ccxt
+yfinance
+pandas
+numpy
+APScheduler
+MetaTrader5
+pydantic
+pytest
